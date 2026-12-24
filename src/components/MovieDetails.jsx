@@ -36,7 +36,8 @@ function MovieDetails() {
                 }
 
                 setMovie(null);
-                setError(error.message || "Failed to fetch movie details.");
+                // OMDb answers some bad IDs with broken JSON
+                setError(error.name === "SyntaxError" ? "Movie not found." : error.message);
             } finally {
                 if (!controller.signal.aborted) {
                     setLoading(false);
