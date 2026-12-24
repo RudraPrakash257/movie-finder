@@ -13,6 +13,7 @@ function SearchBar({ searchTerm, setSearchTerm }) {
                 <input
                     className="search-input"
                     type="text"
+                    aria-label="Search for a movie"
                     placeholder="Search for a movie..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}

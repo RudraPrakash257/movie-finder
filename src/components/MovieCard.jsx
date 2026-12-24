@@ -1,13 +1,9 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function MovieCard({ data }) {
     const hasPoster = data.Poster && data.Poster !== "N/A";
-    const navigate = useNavigate();
-    console.log("MovieCard component rendered with data:", data);
     return (
-        <div className="movie-card" onClick={()=>{
-            navigate(`/movie-finder/movie/${data.imdbID}`);
-        }}>
+        <Link className="movie-card" to={`/movie-finder/movie/${data.imdbID}`}>
             <div className="movie-poster">
                 {hasPoster ? (
                     <img src={data.Poster} alt={data.Title} loading="lazy" />
@@ -29,7 +25,7 @@ function MovieCard({ data }) {
                     <span className="movie-imdb-id">IMDb: {data.imdbID}</span>
                 </div>
             </div>
-        </div>
+        </Link>
     );
 }
 

@@ -10,12 +10,11 @@
 
 
     async function fetchMovies(searchTerm, signal) {
-      const response = await fetch(`https://www.omdbapi.com/?s=${searchTerm}&apikey=${API_KEY}`, { signal });
+      const response = await fetch(`https://www.omdbapi.com/?s=${encodeURIComponent(searchTerm.trim())}&apikey=${API_KEY}`, { signal });
       const data = await response.json();
         if(!response.ok || data.Response === "False") {
           throw new Error(data.Error);
         }
-      console.log("Fetched Movies:", data.Search);
       return data.Search;
     }
 
@@ -32,19 +31,12 @@
 
 
       useEffect(()=>{
-        if(searchTerm.trim() === ''){
-          setMovies([]);
-          setError(null);
-          setLoading(false);
-          return;
-        }
+        if(searchTerm.trim() === '') return;
 
         const controller = new AbortController();
 
         async function loadMovies(){
           try {
-            setLoading(true);
-            setError(null);
             const moviesData = await fetchMovies(searchTerm, controller.signal);
             setMovies(moviesData);
           } catch (error) {
@@ -61,14 +53,23 @@
           }
         }
 
-        loadMovies();
+        // Wait until typing stops: the free API key allows 1,000 requests a day
+        const timer = setTimeout(loadMovies, 400);
 
         return () => {
+          clearTimeout(timer);
           controller.abort();
         };
 
       },[searchTerm]);
 
+
+      function handleSearch(value) {
+        setSearchTerm(value);
+        setError(null);
+        setLoading(value.trim() !== '');
+        if (value.trim() === '') setMovies([]);
+      }
 
       return (
         <div className="app">
@@ -78,14 +79,14 @@
             <>
               <Navbar />
               <main className="page-content">
-                <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+                <SearchBar searchTerm={searchTerm} setSearchTerm={handleSearch} />
                 <div className="container">
                   <MovieList movies={movies} loading={loading} error={error} />
                 </div>
               </main>
             </>
           } />
-          <Route path="*" element={<Error />} />
+          <Route path="*" element={<Error message="This page does not exist." />} />
         </Routes>
         
         </div>

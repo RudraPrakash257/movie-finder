@@ -280,6 +280,7 @@ a {
    ========================================================= */
 .movie-card {
   display: flex;
+  text-decoration: none;
   flex-direction: column;
   background: var(--surface-raised);
   border: 1px solid var(--hairline);

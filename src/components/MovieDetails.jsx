@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
-import {useParams,useNavigate} from "react-router-dom";
+import {Link,useParams,useNavigate} from "react-router-dom";
 import Loader from "./Loader";
+import Error from "./Error";
 
 function MovieDetails() {
     const [movie, setMovie] = useState(null);
@@ -8,7 +9,6 @@ function MovieDetails() {
     const [error, setError] = useState("");
     const navigate = useNavigate();
     const { imdbID } = useParams();
-    console.log("MovieDetails component rendered with imdbID:", imdbID);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -26,7 +26,7 @@ function MovieDetails() {
                 const data = await response.json();
 
                 if (!response.ok || data.Response === "False") {
-                    throw new Error(data.Error || "Failed to fetch movie details.");
+                    throw new window.Error(data.Error || "Failed to fetch movie details.");
                 }
 
                 setMovie(data);
@@ -44,13 +44,7 @@ function MovieDetails() {
             }
         }
 
-        if (imdbID) {
-            fetchMovieDetails();
-        } else {
-            setMovie(null);
-            setError("Movie not found.");
-            setLoading(false);
-        }
+        fetchMovieDetails();
 
         return () => {
             controller.abort();
@@ -62,8 +56,12 @@ function MovieDetails() {
     }
 
     if (error) {
-        console.error("Error fetching movie details:", error);
-        return <p>{error}</p>;
+        return (
+            <>
+                <Error message={error} />
+                <p style={{ textAlign: 'center' }}><Link to="/movie-finder/">Back to search</Link></p>
+            </>
+        );
     }
 
     const hasPoster = movie.Poster && movie.Poster !== "N/A";
@@ -374,7 +372,7 @@ function MovieDetails() {
                             </div>
                         )}
                     <div>
-                            <button onClick={() => navigate(-1)} style={{ marginTop: '20px', padding: '8px 16px', borderRadius: '4px', backgroundColor: '#e3a857', color: '#1a1305', border: 'none', cursor: 'pointer' }}>
+                            <button onClick={() => navigate("/movie-finder/")} style={{ marginTop: '20px', padding: '8px 16px', borderRadius: '4px', backgroundColor: '#e3a857', color: '#1a1305', border: 'none', cursor: 'pointer' }}>
                             Go Back</button>
                         </div>
                     </div>

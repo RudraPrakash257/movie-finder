@@ -2,11 +2,11 @@
   "name": "movie-explorer",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://rudraprakash7722-max .github.io/movie-explorer",
+  "homepage": "https://rudraprakash257.github.io/movie-finder/",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node -e \"fs.copyFileSync('dist/index.html', 'dist/404.html')\"",
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
